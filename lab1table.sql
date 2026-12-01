@@ -10,7 +10,7 @@ CREATE TABLE Товар (
 );
 
 CREATE TABLE Размещение (
-    номер_склада INT,
+    номер_склада INT PRIMARY KEY,
     код_товара INT,
     количество_упаковок INT,
     дата_отгрузки DATE,
