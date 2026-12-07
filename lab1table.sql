@@ -1,23 +1,23 @@
-CREATE TABLE товар (
-    код_товара INT PRIMARY KEY,
-    название VARCHAR(255) NOT NULL,
-    число_штук_в_упаковке INT,
-    цвет VARCHAR(50),
-    характеристики TEXT,
-    страна_производства VARCHAR(100),
-    производитель VARCHAR(150),
-    срок_годности DATE
+CREATE TABLE product (
+    product_code INT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    units_per_package INT,
+    color VARCHAR(50),
+    specifications TEXT,
+    country_of_origin VARCHAR(100),
+    manufacturer VARCHAR(150),
+    expiry_date DATE,
+    CONSTRAINT chk_product_units CHECK (units_per_package IS NULL OR units_per_package > 0)
 );
-
-CREATE TABLE размещение (
-    номер_склада INT NOT NULL,
-    код_товара INT NOT NULL,
-    количество_упаковок INT,
-    дата_отгрузки DATE,
-    вес DECIMAL(10, 2),
-    отметка_о_получении BOOLEAN,
-
-    PRIMARY KEY (код_товара),
-
-    FOREIGN KEY (код_товара) REFERENCES товар(код_товара)
+CREATE TABLE placement (
+    warehouse_no INT NOT NULL,
+    product_code INT NOT NULL,
+    shipment_date DATE NOT NULL,
+    package_count INT,
+    weight DECIMAL(10, 2),
+    receipt_confirmed BOOLEAN,
+    CONSTRAINT pk_placement PRIMARY KEY (warehouse_no, product_code, shipment_date),
+    CONSTRAINT fk_placement_product FOREIGN KEY (product_code) REFERENCES product (product_code),
+    CONSTRAINT chk_placement_packages CHECK (package_count IS NULL OR package_count >= 0),
+    CONSTRAINT chk_placement_weight CHECK (weight IS NULL OR weight >= 0)
 );
